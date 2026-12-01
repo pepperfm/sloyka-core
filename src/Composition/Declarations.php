@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Core;
+namespace Sloyka\Core\Composition;
 
 /*
  * Снимок деклараций; инспекция не разрешает сервисы и не возвращает definitions.

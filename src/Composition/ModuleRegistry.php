@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Core;
+namespace Sloyka\Core\Composition;
+
+use Sloyka\Core\ApplicationBuilder;
 
 /*
  * Проверяет граф до запуска любой регистрации.

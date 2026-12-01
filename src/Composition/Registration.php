@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Core;
+namespace Sloyka\Core\Composition;
 
 /*
  * Ограниченный writer, действующий только внутри ModuleContract::register().
