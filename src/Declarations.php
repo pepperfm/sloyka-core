@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Sloyka\Core;
 
-/* Снимок деклараций; инспекция не разрешает сервисы и не возвращает definitions. */
+/*
+ * Снимок деклараций; инспекция не разрешает сервисы и не возвращает definitions.
+ */
 final readonly class Declarations
 {
     /**
      * @internal
+     *
      * @param list<array{id: string, dependencies: list<string>}> $modules
      * @param list<array{id: string, owner: string, overrides: ?string}> $bindings
      * @param list<array{owner: string, key: string, value: array<array-key, mixed>}> $metadata
@@ -21,7 +24,17 @@ final readonly class Declarations
     ) {
     }
 
-    /** @return array<array-key, mixed> */
+    /**
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return ['modules' => $this->modules, 'bindings' => $this->bindings, 'metadata' => $this->metadata];
+    }
+
+    /**
+     * @return array<array-key, mixed>
+     */
     public function metadataFor(string $owner, string $key): array
     {
         foreach ($this->metadata as $item) {
@@ -31,11 +44,5 @@ final readonly class Declarations
         }
 
         return [];
-    }
-
-    /** @return array<string, mixed> */
-    public function __debugInfo(): array
-    {
-        return ['modules' => $this->modules, 'bindings' => $this->bindings, 'metadata' => $this->metadata];
     }
 }
